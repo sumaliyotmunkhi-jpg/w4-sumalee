@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "932259841226",
+    "project_id": "w4-sumalee",
+    "storage_bucket": "w4-sumalee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:932259841226:android:9f57c7110974f7098e6033",
+        "android_client_info": {
+          "package_name": "com.example.w4_11_sumalee"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDa_CsWlUamDlWt_1rf_X9P2jsidI5F4sg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

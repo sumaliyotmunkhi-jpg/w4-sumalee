@@ -14,15 +14,15 @@ import 'package:flutter/foundation.dart'
 ///   options: DefaultFirebaseOptions.currentPlatform,
 /// );
 /// ```
-class DefaultFirebaseOptions {
-  static FirebaseOptions get currentPlatform {
-    if (kIsWeb) {
-      return web;
+class DefaultFirebaseOptions { //สร้างคลาสชื่อ ใช้เก็บค่าการตั้งค่าไฟรืเบสของแต่ละแพลตฟอร์ม
+  static FirebaseOptions get currentPlatform { // เรียกใช้ได้เลยโดยไม่ต้องสร้างออปเจค หน้าที่คืนค่าไฟร์เบสออปชันของแต่ละแพลตฟอร์ม
+    if (kIsWeb) { // ตรวจสอบรันบนเว็บ
+      return web; // ถ้าเป็นเว็บให้ใช้ค่า ไฟร์เบสของเว็บ
     }
     switch (defaultTargetPlatform) {
-      case TargetPlatform.android:
+      case TargetPlatform.android://ตรวจสอบว่ารันแอปบนแพลตฟอร์มอะไร
         return android;
-      case TargetPlatform.iOS:
+      case TargetPlatform.iOS: //ถ้าเป็นไอโอเอส ใช้ไฟร์เบสของไอโอเอส
         return ios;
       case TargetPlatform.macOS:
         throw UnsupportedError(
@@ -46,10 +46,10 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyDxqmDpEHnFbB4PHtzXVrW7kiTjaksvOW4',
-    appId: '1:932259841226:web:4521d9a0ca7b36218e6033',
-    messagingSenderId: '932259841226',
+  static const FirebaseOptions web = FirebaseOptions( //สร้างตัวแปรสเตติค คอนท์ สำหรับไฟร์เบสของเว็บ
+    apiKey: 'AIzaSyDxqmDpEHnFbB4PHtzXVrW7kiTjaksvOW4', // กุญแจ เอพีไอ สำหรับเชื่อมต่อไฟร์เบส
+    appId: '1:932259841226:web:4521d9a0ca7b36218e6033', //รหัสแอปไฟร์เบส
+    messagingSenderId: '932259841226', //รหัสผู้ส่งข้อวาม
     projectId: 'w4-sumalee',
     authDomain: 'w4-sumalee.firebaseapp.com',
     storageBucket: 'w4-sumalee.firebasestorage.app',

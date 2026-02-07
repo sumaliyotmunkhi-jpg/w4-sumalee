@@ -2,12 +2,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
-
+// asyn คือการบอกว่าในฟังก์ชันนี้จะมีการใช้งานคำสั่งที่ใช้เวลานาน ซึ่งรอผลลัพธ์จาก await การโหลดไฟร์เบส
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  WidgetsFlutterBinding.ensureInitialized(); // ตรวจสอบให้แน่ใจว่า flutter พร้อมใช้งาน จำเป็นเมื่อใช้ async
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);// รอให้ไฟร์เบส ถูกเริ่มต้นเสร็จสิ้น โดยใช้การตั้งค่าที่เหมาะสมกับแฟลตฟอร์ม
 
-  runApp(const MyApp());
+  runApp(const MyApp());//เริ่มต้นแอป
 }
 
 class MyApp extends StatelessWidget {
@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
           contentPadding: EdgeInsets.symmetric(vertical: 15, horizontal: 10),
         ),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const MyHomePage(title: 'Add New Product Snack'),
     );
   }
 }
@@ -40,30 +40,30 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
-class _MyHomePageState extends State<MyHomePage> {
-  final _snackNameCtrl = TextEditingController();
+class _MyHomePageState extends State<MyHomePage> { //เก็บสถานะของหน้า มายโฮมเพจ
+  final _snackNameCtrl = TextEditingController(); // ตัวควบคุม เท็กส์ฟิลด์
   final _snackTypeCtrl = TextEditingController();
   final _snackPriceCtrl = TextEditingController();
 
-  void addSnack() async {
-    String _name = _snackNameCtrl.text;
+  void addSnack() async { // ฟังก์ชันเพิ่มข้อมูลขนมลงไฟร์เบส ใช้อะซิงเพราะต้องการรอการบันทึกข้อมูล
+    String _name = _snackNameCtrl.text; //ดึงค่าที่ผู้ใช้พิมพ์จากแต่ละ เท็กฟิลด์
     String _type = _snackTypeCtrl.text;
     String _price = _snackPriceCtrl.text;
 
-    print("test111 : $_name | $_type | $_price");
+    print("test111 : $_name | $_type | $_price");// แสดงค่าที่กรอกใน คอนโซล ไว้เช็กดีบัค
 
-    try {
-      await FirebaseFirestore.instance.collection("snacks").add({
-        "snackName": _name,
+    try { // เริ่มจับข้อผิดพลาด
+      await FirebaseFirestore.instance.collection("snacks").add({ //เพิ่มข้อมูลลงไฟร์เบส
+        "snackName": _name,// บันทึกเป็นด็อกคิวเม้นใหม่ใน คอลเลคชั่น
         "snackPrice": _price,
         "snackType": _type,
       });
 
-      _snackPriceCtrl.clear();
+      _snackPriceCtrl.clear();//ล้างข้อความในช่องหลังบันทึกเสร็จ
       _snackTypeCtrl.clear();
       _snackNameCtrl.clear();
     } catch (e) {
-      print("error : $e");
+      print("error : $e");// ถ้าเกิดเออเร่อจะแสดงข้อความในคอนโซล
     }
   }
 
@@ -149,37 +149,38 @@ class _MyHomePageState extends State<MyHomePage> {
 
             // Display Snacks in Grid View
             Expanded(
-              child: StreamBuilder(
-                stream: FirebaseFirestore.instance
+              child: StreamBuilder( //ฟังข้อมุลแบบเรียลไทม์ ข้อมูลเปลี่ยนเป็นยูไอทันที
+                stream: FirebaseFirestore.instance //ดึงข้อมุลจาก ไฟร์สโตร์ คอลเลคชั่น สแน็ค
                     .collection("snacks")
-                    .snapshots(),
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return Center(child: CircularProgressIndicator());
+                    .snapshots(),//ฟังข้อมูลแบบสด
+                builder: (context, snapshot) { // เอาข้อมูลจาก สตีม มาแสดงบนหน้าจอ
+                  if (snapshot.connectionState == ConnectionState.waiting) { // เช็คว่าข้อมูลโหลดอยุ่หรือไม่
+                    return Center(child: CircularProgressIndicator()); // ถ้าโหลดแสดงวงกลมโหลด
                   }
-                  if (snapshot.hasError) {
-                    return Center(child: Text(snapshot.error.toString()));
+                  if (snapshot.hasError) { // เช็คเออเร่อ
+                    return Center(child: Text(snapshot.error.toString())); //ถ้าเออเร่อให้แสดงข้อความ
                   }
-                  final doc = snapshot.data!.docs;
+                  //ดึงข้อมูลด็อกคิวเม้นทั้งหมดจากไฟร์สโตร์
+                  final doc = snapshot.data!.docs; // ด็อก คือรายการข้อมูลทั้งหมดในนคอลเลคชั่น สแน็ค
 
                   return GridView.builder(
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
-                      crossAxisSpacing: 12,
+                      crossAxisSpacing: 12,//แสดงข้อมูลเป็นตาราง และสร้างไอเทมตามจำนวนข้อมูลที่มี
                       mainAxisSpacing: 12,
                       childAspectRatio: 0.75,
                     ),
-                    itemCount: doc.length,
-                    itemBuilder: (context, index) {
-                      final snacks = doc[index];
-                      final s = snacks.data();
+                    itemCount: doc.length, //จำนวนไอเทมในกริดเท่ากับจำนวนข้อมูลจากไฟร์สโตร์
+                    itemBuilder: (context, index) { //สร้างยูไอของแต่ละช่องตามอินเด็ก
+                      final snacks = doc[index]; //ดึงด็อกคิวเม้นของสแน็คแต่ละตัว
+                      final s = snacks.data(); // แปลงข้อมูลด็อกคิวเม้นเป็นแมพ ใช้เรียกค่าเช่น s['snackPrice']
 
-                      return InkWell(
+                      return InkWell( // วิดเจทที่ทำให่้ของข้างในกดได้ รีเทินคือส่งวิดเจทนี้กลับไปแสดงที่หน้าจอ
                         onTap: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => SnackDetailPage(snack: s),
+                              builder: (_) => SnackDetailPage(snack: s), //ส่งข้อมูลขนมไปให้หน้าดีเทล
                             ),
                           );
                         },
@@ -192,7 +193,7 @@ class _MyHomePageState extends State<MyHomePage> {
                             padding: const EdgeInsets.all(12.0),
                             child: Center(
                               child: Text(
-                                s["snackName"],
+                                s["snackName"], //ดึงค่าชื่อขนมจากตัวแปรเอสมาแสดงเป็นข้อความ
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
